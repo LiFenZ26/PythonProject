@@ -1,22 +1,21 @@
 from playwright.sync_api import Page
-
-from ui.page_actions import PageActions
+from ui.multi_web_element import MultiWebElement
 
 
 class DownloadPage:
     def __init__(self, page: Page) -> None:
         self.page = page
-        self.actions = PageActions(page)
-        self.files = self.page.locator(".example a")
+        self.files = MultiWebElement(
+            page=page,
+            locator=page.locator(".example a"),
+            description="Download -> Files",
+        )
 
-    def open(self, url: str) -> None:
-        self.actions.goto(url)
+    def get_file_name(self, index: int) -> str:
+        return self.files.nth(index).get_inner_text()
 
-    def get_third_file_name(self) -> str:
-        return self.files.nth(2).inner_text()
-
-    def download_third_file(self) -> str:
+    def download_file(self, index: int) -> str:
         with self.page.expect_download() as download_info:
-            self.files.nth(2).click()
+            self.files.nth(index).click()
         download = download_info.value
         return download.suggested_filename

@@ -11,8 +11,5 @@ class ContextMenuPage:
             self.page.locator("#hot-spot"),
             description="Context menu -> Hot spot")
 
-    def open(self, url: str) -> None:
-        self.actions.goto(url)
-
     def open_context_menu(self) -> str:
         return self.actions.run_and_accept_alert(self.hot_spot.right_click)

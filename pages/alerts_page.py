@@ -1,5 +1,4 @@
 from playwright.sync_api import Page
-
 from ui.page_actions import PageActions
 from ui.web_element import WebElement
 
@@ -24,9 +23,6 @@ class AlertsPage:
             self.page.locator("#result"),
             description="Alerts -> Result",
         )
-
-    def open(self, url: str) -> None:
-        self.actions.goto(url)
 
     def accept_alert(self) -> str:
         return self.actions.run_and_accept_alert(self.alert_button.click)
