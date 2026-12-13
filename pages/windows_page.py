@@ -15,12 +15,5 @@ class WindowsPage:
             self.click_here.click()
         return popup_info.value
 
-    def get_new_window_text(self, new_page: Page) -> str:
-        n_page = WebElement(
-            new_page.locator('h3'),
-            description="Windows page -> new page"
-        )
-        return n_page.get_inner_text()
-
     def get_windows_count(self) -> int:
         return len(self.page.context.pages)

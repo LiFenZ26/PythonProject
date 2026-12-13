@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.sync_api import Page, expect
 
 
 class InfiniteScrollPage:
@@ -7,7 +7,7 @@ class InfiniteScrollPage:
         self.paragraphs = page.locator(".jscroll-added")
 
     def wait_until_scrollable(self) -> None:
-        self.page.wait_for_function("document.scrollingElement.scrollHeight > window.innerHeight + 100")
+        expect(self.paragraphs.last).not_to_have_text("")
 
     def get_paragraphs_count(self) -> int:
         return self.paragraphs.count()
@@ -16,7 +16,7 @@ class InfiniteScrollPage:
         self.paragraphs.last.scroll_into_view_if_needed()
 
     def wait_for_new_paragraph(self, previous_count: int) -> None:
-        self.paragraphs.nth(previous_count).wait_for(state="attached")
+        expect(self.paragraphs.nth(previous_count)).not_to_have_text("")
 
         loading = self.page.locator(".jscroll-loading")
         loading.wait_for(state="hidden")
